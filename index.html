@@ -86,6 +86,27 @@ h1{font:italic 500 clamp(46px,9vw,76px)/1 "Cormorant Garamond",Georgia,serif;let
 .fade{animation:in 1.2s ease both}
 .foot{position:fixed;bottom:12px;left:0;right:0;z-index:1;text-align:center;font-size:12.5px;color:var(--mute);opacity:.6;
  letter-spacing:.03em;padding:0 16px;pointer-events:none;transition:opacity .8s}
+/* telefon (dikey ekran): video üstte sinema bandı gibi tam görünür, içerik altında */
+@media (max-aspect-ratio:4/5){
+ #bgvid{inset:0 0 auto 0;height:calc(100vw*9/16);object-fit:cover;filter:brightness(.78) saturate(1) contrast(1.05);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%)}
+ .started #bgvid{opacity:.92}
+ main{padding-top:calc(100vw*9/16 + 6px);padding-bottom:16px;gap:clamp(8px,1.6vh,14px)}
+ .stage{width:min(440px,100%,35vh)}
+ h1{font-size:clamp(40px,11vw,56px)}
+ .foot{display:none}
+}
+/* dikey ekran (telefon): video üstte sinematik bant olarak tam görünür, içerik altında */
+@media (max-aspect-ratio:4/5){
+ #bgvid{top:0;bottom:auto;height:56.25vw;object-fit:cover;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 78%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 78%,transparent 100%)}
+ .started #bgvid{opacity:.9}
+ main{justify-content:flex-start;padding-top:calc(56.25vw + 10px)}
+ .stage{width:min(66vw,34vh)}
+ h1{font-size:clamp(40px,11vw,56px)}
+}
+@media (max-aspect-ratio:4/5) and (max-height:720px){.foot{display:none}main{gap:8px}.ask,.done{gap:8px}}
 @media(max-height:600px){.stage{width:min(440px,100%,38vh)}.foot{display:none}}
 </style>
 <main id="main">
@@ -138,7 +159,7 @@ h1{font:italic 500 clamp(46px,9vw,76px)/1 "Cormorant Garamond",Georgia,serif;let
     video    : (isteğe bağlı) arka planda sessiz döngüde oynayacak mp4'ün adı, ör. 'arka-plan.mp4'.
                Boş bırakırsan sadece kodla çizilen kozmos görünür. */
  const CONFIG={
-  lichess:'https://lichess.org/game/gH46C2TW',
+  lichess:'https://lichess.org/game/eDjdr9aI',
   chesscom:'https://www.chess.com/play/online/new?opponent=hankanbur',
   muzik:'muzik.mp3', baslangic:0, ses:0.6,
   video:'arka-plan.mp4'
@@ -310,7 +331,7 @@ h1{font:italic 500 clamp(46px,9vw,76px)/1 "Cormorant Garamond",Georgia,serif;let
    no.style.left=nx+'px';no.style.top=ny+'px';
    const k=n/(L-1);no.style.opacity=1-.4*k;no.style.transform=`scale(${1-.25*k})`;
   }
-  const maxS=Math.min(PHI*PHI,(innerWidth-80)/yes.offsetWidth),sc=1+(maxS-1)*(n/L);
+  const maxS=Math.min(innerHeight<720?1.8:PHI*PHI,(innerWidth-80)/yes.offsetWidth),sc=1+(maxS-1)*(n/L);
   yes.style.transform=`scale(${sc})`;row.style.paddingBlock=((sc-1)*yes.offsetHeight/2)+'px';
  }
  no.addEventListener('pointerenter',flee);
